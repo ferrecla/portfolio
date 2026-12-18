@@ -125,6 +125,19 @@ const DATA = {
 
   projects: [
     {
+      id:"selo-libertaria", areas:["tech","artes"], year:"2026", img:"assets/img/selo-libertaria.png",
+      title:"Selo Libertária",
+      org:{pt:"Selo Libertária",en:"Selo Libertária"},
+      role:{pt:"Design e desenvolvimento web",en:"Web design and development"},
+      desc:{
+        pt:["Site da editora independente Selo Libertária, de São Paulo: livros, performances, oficinas e programação cultural reunidos em uma mesma plataforma.","Loja completa com catálogo, páginas de produto, coleção com checkout próprio e carrinho, além das seções Sarau Safado, Projetos e Contato."],
+        en:["Website for São Paulo independent publisher Selo Libertária: books, performances, workshops and cultural programming brought together on one platform.","Full shop with catalogue, product pages, a collection with its own checkout and cart, plus the Sarau Safado, Projects and Contact sections."]
+      },
+      facts:{pt:[["Tipo","Editora independente"],["Entregas","Catálogo, loja, carrinho, checkout"],["Cidade","São Paulo"]],
+             en:[["Type","Independent publisher"],["Deliverables","Catalogue, shop, cart, checkout"],["City","São Paulo"]]},
+      links:[{l:"Ver o site",u:"https://ethical-mediumorchid-leopard-34.hostingersite.com/"}]
+    },
+    {
       id:"reality-show", areas:["artes"], year:"2026", img:"assets/img/reality-show.png",
       title:"Reality Show",
       org:{pt:"Grupo MEXA",en:"Grupo MEXA"},
