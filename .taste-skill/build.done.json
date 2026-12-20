@@ -3,9 +3,9 @@
  "url": null,
  "root": null,
  "kind": "service",
- "category": "sites, plataformas, desenvolvimento web, comunicação, dados",
+ "category": "sites e plataformas",
  "primary": "Enviar mensagem",
  "rounds": 3,
- "start": "2026-12-19T12:30:43.067Z",
+ "start": "2026-12-20T19:56:34.976Z",
  "by": "gate.mjs --start"
 }

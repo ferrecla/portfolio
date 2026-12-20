@@ -1,62 +1,22 @@
 {
  "page": "/Users/capi/Documents/GitHub/portfolio/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-19T12:38:10.190Z",
+ "at": "2026-12-20T19:56:41.100Z",
  "out": "/Users/capi/Documents/GitHub/portfolio/.taste-skill/gate/consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 9,
+   "screens": 6,
    "held": 0,
    "errors": [],
    "findings": [
-    {
-     "check": "no-visual",
-     "sev": "FAIL",
-     "sel": "section#servicos",
-     "text": "Serviços. Do site ao dado.",
-     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-     "stop": 1,
-     "crop": "1440-05-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
-    },
-    {
-     "check": "no-visual",
-     "sev": "FAIL",
-     "sel": "section#experiencia",
-     "text": "Experiência. Desenvolvimento, comunicação e prod",
-     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-     "stop": 5,
-     "crop": "1440-08-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
-    },
-    {
-     "check": "no-visual",
-     "sev": "FAIL",
-     "sel": "section#contato",
-     "text": "Contato. Seu site começa com uma mensagem.",
-     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-     "stop": 6,
-     "crop": "1440-09-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
-    },
-    {
-     "check": "scroll-reveal",
-     "sev": "WARN",
-     "sel": "section#sobre > div.wrap > p.mo-wh__text",
-     "text": "Trabalho com código e comunicação. Do site ao da",
-     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
-     "stop": 3,
-     "crop": "1440-07-scroll-reveal.jpg",
-     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
-    },
     {
      "check": "copy-buttons",
      "sev": "WARN",
      "sel": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
      "text": "Enviar mensagem",
-     "msg": "\"Enviar mensagem\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Ver projetos\")",
+     "msg": "\"Enviar mensagem\" does not start with a verb (book, buy, try, start, get, see...) (and 2 more like it: \"Ver projetos\", \"Enviar\")",
      "stop": 0,
      "crop": "1440-01-copy-buttons.jpg",
      "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")"
@@ -64,61 +24,71 @@
     {
      "check": "section-gaps",
      "sev": "WARN",
-     "sel": "main#top > section.hero.hero--word / section#servicos",
+     "sel": "main#top > section.hero.hero--photo / section#projetos",
      "text": "",
-     "stop": 9,
-     "msg": "349px between these sections, +29% against the median 270px",
-     "crop": "1440-10-section-gaps.jpg",
+     "stop": 1,
+     "msg": "114px between these sections, -40% against the median 190px",
+     "crop": "1440-03-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#contato / footer#footer",
+     "text": "",
+     "stop": 4,
+     "msg": "256px between these sections, +35% against the median 190px of gaps at a change of ground",
+     "crop": "1440-06-section-gaps.jpg",
      "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "photo-set",
      "sev": "WARN",
-     "sel": "div.grid > a.tile.span-6:nth-of-type(1) > div.tile__media > img",
+     "sel": "div.grid > a.card.span-6:nth-of-type(1) > div.frame.frame--photo > img.frame__img",
      "text": "vera.jpg",
-     "stop": 2,
-     "msg": "2 photographs in more than one look: saturation from 0.03 to 0.36; the odd one out is vera.jpg",
-     "crop": "1440-06-photo-set.jpg",
+     "stop": 1,
+     "msg": "2 photographs in more than one look: saturation from 0.02 to 0.34; the odd one out is vera.jpg",
+     "crop": "1440-04-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
     },
     {
      "check": "nav-labels",
      "sev": "WARN",
      "sel": "header.nav > div.wrap.nav__bar > a.nav__logo",
-     "text": "Claudi",
-     "msg": "\"Claudi\" opens a section headed \"Sites para artistas. editoras. marcas. projetos.\"",
+     "text": "oço",
+     "msg": "\"oço\" opens a section headed \"Sites e plataformas para artistas e marcas\"",
      "stop": 0,
      "crop": "1440-02-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
     },
     {
-     "check": "label-centre",
+     "check": "photo-repeat",
+     "sev": "WARN",
+     "sel": "div.wrap > div:nth-of-type(2) > div.frame.frame--photo > img.frame__img",
+     "text": "selo-libertaria.jpg",
+     "msg": "the photograph selo-libertaria.jpg is shown 2 times on the page: a picture the visitor has already seen",
+     "fix": "show each photograph once: a different picture of what this section names, or none",
+     "stop": 3,
+     "crop": "1440-05-photo-repeat.jpg"
+    },
+    {
+     "check": "moment-none",
+     "sev": "WARN",
+     "sel": "(the page)",
+     "text": "",
+     "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+     "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+     "stop": null
+    },
+    {
+     "check": "action-repeat",
      "sev": "WARN",
      "sel": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
-     "text": "Enviar mensagem",
-     "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: \"Enviar mensagem\")",
-     "stop": 0,
-     "crop": "1440-03-label-centre.jpg",
-     "fix": "centre the label in its button, or fill the empty side with an icon"
-    },
-    {
-     "check": "empty-area",
-     "sev": "WARN",
-     "sel": "main#top > section.hero.hero--word",
-     "text": "Sites para artistas. editoras. marcas. p",
-     "msg": "39% of the section is empty: 144px above its first content, 144px under its last (div:nth-of-type(3)), in its 728px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 0,
-     "crop": "1440-04-empty-area.jpg",
-     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
-    },
-    {
-     "check": "skip-link",
-     "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > a.skip-link:nth-of-type(1)",
-     "text": "Ir para o conteúdo",
-     "msg": "the first Tab stop is \"Ir para o conteúdo\", not a skip link: a keyboard user tabs through the whole nav on every visit",
-     "stop": null,
-     "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>"
+     "text": "enviar mensagem",
+     "stop": 6,
+     "msg": "\"enviar mensagem\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+     "crop": "1440-07-action-repeat.jpg",
+     "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
     }
    ],
    "glAsked": 0
@@ -126,69 +96,89 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 9,
+   "screens": 6,
    "held": 0,
    "errors": [],
    "findings": [
     {
-     "check": "no-visual",
-     "sev": "FAIL",
-     "sel": "section#servicos",
-     "text": "Serviços. Do site ao dado.",
-     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-     "stop": 1,
-     "crop": "390-02-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
-    },
-    {
-     "check": "no-visual",
-     "sev": "FAIL",
-     "sel": "section#experiencia",
-     "text": "Experiência. Desenvolvimento, comunicação e prod",
-     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-     "stop": 5,
-     "crop": "390-05-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
-    },
-    {
-     "check": "no-visual",
-     "sev": "FAIL",
-     "sel": "section#contato",
-     "text": "Contato. Seu site começa com uma mensagem.",
-     "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-     "stop": 6,
-     "crop": "390-06-no-visual.jpg",
-     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
-    },
-    {
-     "check": "scroll-reveal",
+     "check": "nav",
      "sev": "WARN",
-     "sel": "section#sobre > div.wrap > p.mo-wh__text",
-     "text": "Trabalho com código e comunicação. Do site ao da",
-     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+     "sel": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+     "text": "",
+     "stop": 0,
+     "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+     "fix": "start the nav's first item and end its last on the content's two edges",
+     "crop": "390-01-nav.jpg"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "header.nav > div.wrap.nav__bar > a.nav__logo",
+     "text": "oço",
+     "msg": "a 20x44px tap target: under the 44px a phone needs",
+     "stop": 0,
+     "crop": "390-02-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "tap-size",
+     "sev": "WARN",
+     "sel": "div.closing__links > div.grid > div.span-6.stack-4 > a.nav__logo",
+     "text": "oço",
+     "msg": "a 20x44px tap target: under the 44px a phone needs",
+     "stop": 4,
+     "crop": "390-06-tap-size.jpg",
+     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+    },
+    {
+     "check": "no-visual",
+     "sev": "WARN",
+     "sel": "section#contato",
+     "text": "Contato para sites e plataformas.",
+     "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
      "stop": 3,
-     "crop": "390-03-scroll-reveal.jpg",
-     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+     "crop": "390-04-no-visual.jpg",
+     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits"
     },
     {
      "check": "photo-set",
      "sev": "WARN",
-     "sel": "div.grid > a.tile.span-6:nth-of-type(2) > div.tile__media > img",
-     "text": "selo-libertaria.jpg",
-     "stop": 3,
-     "msg": "2 photographs in more than one look: saturation from 0.04 to 0.49; the odd one out is selo-libertaria.jpg",
-     "crop": "390-04-photo-set.jpg",
+     "sel": "div.grid > a.card.span-6:nth-of-type(1) > div.frame.frame--photo > img.frame__img",
+     "text": "vera.jpg",
+     "stop": 1,
+     "msg": "3 photographs in more than one look: saturation from 0.02 to 0.37; the odd one out is vera.jpg",
+     "crop": "390-03-photo-set.jpg",
      "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out"
     },
     {
-     "check": "label-centre",
+     "check": "photo-repeat",
      "sev": "WARN",
-     "sel": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
-     "text": "Enviar mensagem",
-     "msg": "its label sits 18px off-centre (13px of room at the left, 31px at the right)",
-     "stop": 0,
-     "crop": "390-01-label-centre.jpg",
-     "fix": "centre the label in its button, or fill the empty side with an icon"
+     "sel": "div.wrap > div:nth-of-type(2) > div.frame.frame--photo > img.frame__img",
+     "text": "selo-libertaria.jpg",
+     "msg": "the photograph selo-libertaria.jpg is shown 2 times on the page: a picture the visitor has already seen",
+     "fix": "show each photograph once: a different picture of what this section names, or none",
+     "stop": 3,
+     "crop": "390-05-photo-repeat.jpg"
+    },
+    {
+     "check": "visual-empty",
+     "sev": "WARN",
+     "sel": "canvas#spline-bg",
+     "text": "canvas",
+     "msg": "the canvas is nearly empty at 390px: 5 colours in its 390x354px, 42.4% one colour (a thin line drawing or a logo can be this plain: look at it)",
+     "stop": 6,
+     "crop": "390-08-visual-empty.jpg",
+     "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame"
+    },
+    {
+     "check": "empty-area",
+     "sev": "WARN",
+     "sel": "footer#footer",
+     "text": "Envie uma mensagem. Respondo em um dia.",
+     "msg": "35% of the section is empty: 192px of empty rows between its content, 8% beside content that covers under half the container, in its 700px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 4,
+     "crop": "390-07-empty-area.jpg",
+     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     }
    ],
    "glAsked": 0
@@ -207,7 +197,7 @@
  ],
  "shaders": 0,
  "hidden": {
-  "screens": 14,
+  "screens": 10,
   "quick": true
  },
  "sweep": {
@@ -225,11 +215,32 @@
   "width": 320,
   "height": 640,
   "errors": [],
-  "findings": []
+  "findings": [
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "header.nav > div.wrap.nav__bar > a.nav__logo",
+    "text": "oço",
+    "msg": "a 18x44px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-01-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   },
+   {
+    "check": "tap-size",
+    "sev": "WARN",
+    "sel": "div.closing__links > div.grid > div.span-6.stack-4 > a.nav__logo",
+    "text": "oço",
+    "msg": "a 18x44px tap target: under the 44px a phone needs",
+    "crop": "narrow-320-02-tap-size.jpg",
+    "width": 320,
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+   }
+  ]
  },
  "counts": {
-  "FAIL": 6,
-  "WARN": 11
+  "FAIL": 0,
+  "WARN": 18
  },
  "checks": {
   "assets": "PASS",
@@ -242,7 +253,7 @@
   "sample-label": "PASS",
   "caption": "PASS",
   "credit-wall": "PASS",
-  "nav": "PASS",
+  "nav": "WARN",
   "nav-covers": "PASS",
   "spill": "PASS",
   "off-viewport": "PASS",
@@ -250,19 +261,19 @@
   "hover-spill": "not checked",
   "overlap-text": "PASS",
   "collide": "PASS",
-  "tap-size": "PASS",
+  "tap-size": "WARN",
   "row-gap": "PASS",
   "cut-text": "PASS",
   "fold-cut": "PASS",
   "marquee": "PASS",
   "scroll-linked": "not checked",
-  "scroll-reveal": "WARN",
+  "scroll-reveal": "not checked",
   "pinned": "PASS",
   "loop-pause": "not checked",
   "reduced-motion": "not checked",
   "hidden-content": "PASS",
   "webgl": "PASS",
-  "no-visual": "FAIL",
+  "no-visual": "WARN",
   "text-only": "PASS",
   "card-visual": "PASS",
   "hidden-visual": "not checked",
@@ -308,7 +319,7 @@
   "nav-labels": "WARN",
   "link-styles": "PASS",
   "heading-align": "PASS",
-  "label-centre": "WARN",
+  "label-centre": "PASS",
   "fake-button": "PASS",
   "stranded-action": "PASS",
   "orphan": "PASS",
@@ -320,7 +331,7 @@
   "copy-length": "PASS",
   "nav-current": "PASS",
   "progress-bar": "PASS",
-  "photo-repeat": "PASS",
+  "photo-repeat": "WARN",
   "button-contrast": "PASS",
   "photo-print": "PASS",
   "grounds": "PASS",
@@ -335,10 +346,10 @@
   "same-object": "PASS",
   "font-load": "PASS",
   "visual-caption": "PASS",
-  "visual-empty": "PASS",
+  "visual-empty": "WARN",
   "effect-kind": "PASS",
   "hero-enter": "PASS",
-  "moment-none": "PASS",
+  "moment-none": "WARN",
   "street-number": "PASS",
   "postcode": "PASS",
   "coordinates": "PASS",
@@ -365,12 +376,12 @@
   "focus-ring": "PASS",
   "focus-visible": "PASS",
   "focus-hidden": "PASS",
-  "skip-link": "WARN",
+  "skip-link": "PASS",
   "menu-toggle": "PASS",
   "lang": "PASS",
   "page-meta": "PASS",
   "share-meta": "PASS",
-  "action-repeat": "PASS",
+  "action-repeat": "WARN",
   "map-link": "PASS",
   "open-now": "PASS",
   "assumed": "PASS",

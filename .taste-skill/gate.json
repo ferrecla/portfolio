@@ -1,34 +1,16 @@
 {
- "start": "2026-12-19T12:30:43.067Z",
- "round": 2,
+ "start": "2026-12-20T19:56:34.976Z",
+ "round": 0,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-12-19T12:33:21.243Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 4,
-   "round": 1,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-19T12:36:45.613Z",
-   "mode": "manual",
-   "status": "fail",
-   "fails": 2,
-   "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-19T12:40:48.885Z",
+   "at": "2026-12-20T19:58:34.001Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 2,
+   "round": 0,
    "reused": false,
    "stopHookActive": false
   }
@@ -39,89 +21,39 @@
   "url": null,
   "root": null,
   "kind": "service",
-  "category": "sites, plataformas, desenvolvimento web, comunicação, dados",
+  "category": "sites e plataformas",
   "primary": "Enviar mensagem",
   "rounds": 3,
-  "start": "2026-12-19T12:30:43.067Z",
+  "start": "2026-12-20T19:56:34.976Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "a2f2416fb22c6bcc:ec8e63bd",
- "roundFree": false,
- "idleFree": false,
- "blockKey": null,
- "fp": "fdc485d388423394",
+ "fp": "c2877577d881905d",
  "page": "index.html",
  "found": {
   "fails": [
    {
-    "check": "no-visual",
-    "where": "section#servicos \"Serviços. Do site ao dado.\"",
-    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
     "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency",
     "ids": [
-     "no-visual"
+     "moment-none"
     ],
     "wheres": [
-     "section#servicos \"Serviços. Do site ao dado.\""
-    ]
-   },
-   {
-    "check": "no-visual",
-    "where": "section#experiencia \"Experiência. Desenvolvimento, comunicaçã\"",
-    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "no-visual"
-    ],
-    "wheres": [
-     "section#experiencia \"Experiência. Desenvolvimento, comunicaçã\""
-    ]
-   },
-   {
-    "check": "no-visual",
-    "where": "section#contato \"Contato. Seu site começa com uma mensage\"",
-    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "no-visual"
-    ],
-    "wheres": [
-     "section#contato \"Contato. Seu site começa com uma mensage\""
+     "(the page)"
     ]
    }
   ],
   "warns": [
    {
-    "check": "scroll-reveal",
-    "where": "section#sobre > div.wrap > p.mo-wh__text \"Trabalho com código e comunicação. Do si\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "copy-buttons",
     "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Enviar mensagem\"",
-    "msg": "\"Enviar mensagem\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Ver projetos\")",
+    "msg": "\"Enviar mensagem\" does not start with a verb (book, buy, try, start, get, see...) (and 2 more like it: \"Ver projetos\", \"Enviar\")",
     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
     "widths": [
      1440
@@ -130,8 +62,18 @@
    },
    {
     "check": "section-gaps",
-    "where": "main#top > section.hero.hero--word / section#servicos",
-    "msg": "349px between these sections, +29% against the median 270px",
+    "where": "main#top > section.hero.hero--photo / section#projetos",
+    "msg": "114px between these sections, -40% against the median 190px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#contato / footer#footer",
+    "msg": "256px between these sections, +35% against the median 190px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -140,29 +82,9 @@
    },
    {
     "check": "photo-set",
-    "where": "div.grid > a.tile.span-6:nth-of-type(1) > div.tile__media > img \"vera.jpg\"",
-    "msg": "2 photographs in more than one look: saturation from 0.03 to 0.36; the odd one out is vera.jpg",
+    "where": "div.grid > a.card.span-6:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"vera.jpg\"",
+    "msg": "2 photographs in more than one look: saturation from 0.02 to 0.34; the odd one out is vera.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "nav-labels",
-    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"Claudi\"",
-    "msg": "\"Claudi\" opens a section headed \"Sites para artistas. editoras. marcas. projetos.\"",
-    "fix": "name each nav link after the heading of the section it opens",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "label-centre",
-    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Enviar mensagem\"",
-    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: \"Enviar mensagem\")",
-    "fix": "centre the label in its button, or fill the empty side with an icon",
     "widths": [
      1440,
      390
@@ -170,108 +92,125 @@
     "from": "consistency"
    },
    {
-    "check": "empty-area",
-    "where": "main#top > section.hero.hero--word \"Sites para artistas. editoras. marcas. p\"",
-    "msg": "39% of the section is empty: 144px above its first content, 144px under its last (div:nth-of-type(3)), in its 728px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "check": "nav-labels",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"oço\"",
+    "msg": "\"oço\" opens a section headed \"Sites e plataformas para artistas e marcas\"",
+    "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
     ],
     "from": "consistency"
    },
    {
-    "check": "skip-link",
-    "where": "header.nav > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Ir para o conteúdo\"",
-    "msg": "the first Tab stop is \"Ir para o conteúdo\", not a skip link: a keyboard user tabs through the whole nav on every visit",
-    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "check": "photo-repeat",
+    "where": "div.wrap > div:nth-of-type(2) > div.frame.frame--photo > img.frame__img \"selo-libertaria.jpg\"",
+    "msg": "the photograph selo-libertaria.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"enviar mensagem\"",
+    "msg": "\"enviar mensagem\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
      1440
     ],
     "from": "consistency"
    },
    {
-    "check": "photo-set",
-    "where": "div.grid > a.tile.span-6:nth-of-type(2) > div.tile__media > img \"selo-libertaria.jpg\"",
-    "msg": "2 photographs in more than one look: saturation from 0.04 to 0.49; the odd one out is selo-libertaria.jpg",
-    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "copy-stat-strip",
-    "msg": "stat strip x1",
-    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
-    "widths": [],
-    "from": "copy",
-    "where": "copy x1: \"2024 / 2023 / 2026 / ...\"",
-    "exact": false
+    "check": "tap-size",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"oço\"",
+    "msg": "a 20x44px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.closing__links > div.grid > div.span-6.stack-4 > a.nav__logo \"oço\"",
+    "msg": "a 20x44px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#contato \"Contato para sites e plataformas.\"",
+    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-empty",
+    "where": "canvas#spline-bg \"canvas\"",
+    "msg": "the canvas is nearly empty at 390px: 5 colours in its 390x354px, 42.4% one colour (a thin line drawing or a logo can be this plain: look at it)",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#footer \"Envie uma mensagem. Respondo em um dia.\"",
+    "msg": "35% of the section is empty: 192px of empty rows between its content, 8% beside content that covers under half the container, in its 700px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 140,
-   "layout": 22
+   "consistency": 105,
+   "layout": 10
   }
  },
  "open": [],
  "waived": [
   {
-   "check": "no-visual",
-   "where": "section#servicos \"Serviços. Do site ao dado.\"",
-   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
    "widths": [
-    1440,
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "no-visual"
+    "moment-none"
    ],
    "wheres": [
-    "section#servicos \"Serviços. Do site ao dado.\""
+    "(the page)"
    ],
-   "reason": "O cliente pediu que a pagina tenha so as capturas dos dois sites; Servicos e uma lista so de texto por escolha do cliente."
-  },
-  {
-   "check": "no-visual",
-   "where": "section#experiencia \"Experiência. Desenvolvimento, comunicaçã\"",
-   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "no-visual"
-   ],
-   "wheres": [
-    "section#experiencia \"Experiência. Desenvolvimento, comunicaçã\""
-   ],
-   "reason": "O cliente pediu que a pagina tenha so as capturas dos dois sites; Experiencia e Formacao sao listas so de texto por escolha do cliente."
-  },
-  {
-   "check": "no-visual",
-   "where": "section#contato \"Contato. Seu site começa com uma mensage\"",
-   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
-   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
-   "widths": [
-    1440,
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "no-visual"
-   ],
-   "wheres": [
-    "section#contato \"Contato. Seu site começa com uma mensage\""
-   ],
-   "reason": "O cliente pediu que a pagina tenha so as capturas dos dois sites; Contato e so formulario e links, sem imagem."
+   "reason": "The client asked for a minimal portfolio with only two projects and a contact section; no scroll moment is needed."
   }
  ],
- "warnCount": 10,
- "at": "2026-12-19T12:40:48.888Z"
+ "warnCount": 13,
+ "at": "2026-12-20T19:58:34.005Z"
 }

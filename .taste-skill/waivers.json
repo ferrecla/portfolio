@@ -1,17 +1,3 @@
 [
-  {
-    "check": "no-visual",
-    "target": "section#servicos",
-    "reason": "O cliente pediu que a pagina tenha so as capturas dos dois sites; Servicos e uma lista so de texto por escolha do cliente."
-  },
-  {
-    "check": "no-visual",
-    "target": "section#experiencia",
-    "reason": "O cliente pediu que a pagina tenha so as capturas dos dois sites; Experiencia e Formacao sao listas so de texto por escolha do cliente."
-  },
-  {
-    "check": "no-visual",
-    "target": "section#contato",
-    "reason": "O cliente pediu que a pagina tenha so as capturas dos dois sites; Contato e so formulario e links, sem imagem."
-  }
+  { "check": "moment-none", "target": "(the page)", "reason": "The client asked for a minimal portfolio with only two projects and a contact section; no scroll moment is needed." }
 ]

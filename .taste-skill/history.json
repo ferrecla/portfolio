@@ -1,47 +1,50 @@
 {
- "palettes": [
-  "flour-terracotta",
-  "flour-terracotta",
-  "cobalt-on-sand"
- ],
- "types": [
-  "schibsted",
-  "schibsted",
-  "newsreader"
- ],
- "dealt": [
-  "schibsted",
-  "newsreader",
-  "figtree",
-  "newsreader",
-  "literata",
-  "instrument-serif"
- ],
- "moments": [
-  {
-   "id": "word-highlight",
-   "at": "2026-12-17T19:11:46.449Z",
-   "seed": "bbc94785"
-  },
-  {
-   "id": "photo-chapters",
-   "at": "2026-12-18T16:58:23.510Z",
-   "seed": "5713bc69"
-  },
-  {
-   "id": "picture-develops",
-   "at": "2026-12-18T16:58:23.510Z",
-   "seed": "5713bc69"
-  },
-  {
-   "id": "word-highlight",
-   "at": "2026-12-18T17:13:04.923Z",
-   "seed": "ffd38794"
-  },
-  {
-   "id": "picture-develops",
-   "at": "2026-12-18T17:13:04.923Z",
-   "seed": "ffd38794"
-  }
- ]
+  "palettes": [
+    "flour-terracotta",
+    "flour-terracotta",
+    "cobalt-on-sand"
+  ],
+  "types": [
+    "schibsted",
+    "schibsted",
+    "newsreader"
+  ],
+  "dealt": [
+    "schibsted",
+    "newsreader",
+    "figtree",
+    "newsreader",
+    "literata",
+    "instrument-serif",
+    "work-sans",
+    "bricolage",
+    "source-serif"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-17T19:11:46.449Z",
+      "seed": "bbc94785"
+    },
+    {
+      "id": "photo-chapters",
+      "at": "2026-12-18T16:58:23.510Z",
+      "seed": "5713bc69"
+    },
+    {
+      "id": "picture-develops",
+      "at": "2026-12-18T16:58:23.510Z",
+      "seed": "5713bc69"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-12-18T17:13:04.923Z",
+      "seed": "ffd38794"
+    },
+    {
+      "id": "picture-develops",
+      "at": "2026-12-18T17:13:04.923Z",
+      "seed": "ffd38794"
+    }
+  ]
 }
