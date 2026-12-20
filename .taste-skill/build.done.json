@@ -1,11 +1,8 @@
 {
  "page": "index.html",
- "url": null,
- "root": null,
+ "dir": "/Users/capi/Documents/GitHub/portfolio",
  "kind": "service",
- "category": "sites e plataformas",
- "primary": "Enviar mensagem",
- "rounds": 3,
- "start": "2026-12-20T19:56:34.976Z",
- "by": "gate.mjs --start"
+ "start": "2026-12-20T20:52:00.382Z",
+ "by": "start.mjs",
+ "url": null
 }

@@ -1,16 +1,34 @@
 {
- "start": "2026-12-20T19:56:34.976Z",
- "round": 0,
+ "start": "2026-12-20T20:52:00.382Z",
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "pass",
+ "status": "open",
  "history": [
   {
-   "at": "2026-12-20T19:58:34.001Z",
+   "at": "2026-12-20T21:13:57.715Z",
    "mode": "manual",
-   "status": "pass",
-   "fails": 0,
-   "round": 0,
+   "status": "fail",
+   "fails": 14,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-20T21:20:33.547Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 5,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-20T21:25:14.933Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 2,
+   "round": 3,
    "reused": false,
    "stopHookActive": false
   }
@@ -18,42 +36,137 @@
  "max": 3,
  "marker": {
   "page": "index.html",
-  "url": null,
-  "root": null,
+  "dir": "/Users/capi/Documents/GitHub/portfolio",
   "kind": "service",
-  "category": "sites e plataformas",
-  "primary": "Enviar mensagem",
-  "rounds": 3,
-  "start": "2026-12-20T19:56:34.976Z",
-  "by": "gate.mjs --start"
+  "start": "2026-12-20T20:52:00.382Z",
+  "by": "start.mjs",
+  "url": null
  },
  "manual": true,
- "fp": "c2877577d881905d",
+ "roundKey": "a673594115488f40:f936f9c5",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "a673594115488f40",
  "page": "index.html",
  "found": {
   "fails": [
    {
-    "check": "moment-none",
-    "where": "(the page)",
-    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
-    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--photo / section#projetos",
+    "msg": "110px between these sections, -71% against the median 384px",
+    "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "moment-none"
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--photo / section#projetos"
+    ]
+   },
+   {
+    "check": "effects-fit",
+    "where": "(the page)",
+    "msg": "a service page asks for 1 WebGL context (section.hero): shader effects are for tech, software, AI and gaming pages",
+    "fix": "take the WebGL effects off this page: lead with its photographs, flat colour and type (effects are for tech, software, AI and gaming pages)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effects-fit"
     ],
     "wheres": [
      "(the page)"
+    ]
+   },
+   {
+    "check": "gl-fallback",
+    "where": "main#top > section.hero.hero--photo \"Sites e plataformas sob medida\"",
+    "msg": "with its shader rejected (as a strict GPU rejects a reserved word) the WebGL picture shows only the ground its stylesheet gives it (the same pixels with the canvas taken away): it needs a still fallback picture, not a bare gradient",
+    "fix": "give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "gl-fallback"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--photo \"Sites e plataformas sob medida\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#projetos / section#processo",
+    "msg": "235px between these sections, +70% against the median 138px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#projetos / section#processo"
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.grid > a.card.span-4:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"img: Interface da plataforma de curtas V\"",
+    "msg": "vera-640.jpg: 342x195 shown at 340x272, blown up 1.39x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.grid > a.card.span-4:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"img: Interface da plataforma de curtas V\""
     ]
    }
   ],
   "warns": [
    {
+    "check": "scroll-reveal",
+    "where": "section#processo \"Como cada plataforma é construída Estrut\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#processo > div.wrap.mo-pc__grid \"Como cada plataforma é construída Estrut\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#processo \"Como cada plataforma é construída\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "copy-buttons",
-    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Enviar mensagem\"",
-    "msg": "\"Enviar mensagem\" does not start with a verb (book, buy, try, start, get, see...) (and 2 more like it: \"Ver projetos\", \"Enviar\")",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Enviar mensagem\"",
+    "msg": "\"Enviar mensagem\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Ver projetos\")",
     "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
     "widths": [
      1440
@@ -62,28 +175,41 @@
    },
    {
     "check": "section-gaps",
-    "where": "main#top > section.hero.hero--photo / section#projetos",
-    "msg": "114px between these sections, -40% against the median 190px",
+    "where": "section#processo / section#servicos",
+    "msg": "289px between these sections, -26% against the median 389px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
-    "where": "section#contato / footer#footer",
-    "msg": "256px between these sections, +35% against the median 190px of gaps at a change of ground",
+    "where": "section#projetos / section#processo",
+    "msg": "uneven space at the edge of a band: 143px outside its edge, 241px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#servicos / section#encomendar",
+    "msg": "uneven space at the edge of a band: 291px outside its edge, 110px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
     ],
     "from": "consistency"
    },
    {
     "check": "photo-set",
-    "where": "div.grid > a.card.span-6:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"vera.jpg\"",
-    "msg": "2 photographs in more than one look: saturation from 0.02 to 0.34; the odd one out is vera.jpg",
+    "where": "div.grid > a.card.span-4:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"vera-640.jpg\"",
+    "msg": "5 photographs in more than one look: lightness from 0.34 to 0.76; saturation from 0.03 to 0.39; the odd one out is vera-640.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      1440,
@@ -93,8 +219,8 @@
    },
    {
     "check": "nav-labels",
-    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"oço\"",
-    "msg": "\"oço\" opens a section headed \"Sites e plataformas para artistas e marcas\"",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Processo\"",
+    "msg": "\"Processo\" opens a section headed \"Como cada plataforma é construída\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -102,19 +228,68 @@
     "from": "consistency"
    },
    {
-    "check": "photo-repeat",
-    "where": "div.wrap > div:nth-of-type(2) > div.frame.frame--photo > img.frame__img \"selo-libertaria.jpg\"",
-    "msg": "the photograph selo-libertaria.jpg is shown 2 times on the page: a picture the visitor has already seen",
-    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "check": "nav-labels",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"oço\"",
+    "msg": "\"oço\" opens a section headed \"Sites e plataformas sob medida\"",
+    "fix": "name each nav link after the heading of the section it opens",
     "widths": [
-     1440,
-     390
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__item:nth-of-type(1) > div.nav__menu > div.wrap.grid > a.menu-card.span-4:nth-of-type(1) \"Vera Streaming de curtas em Ne\"",
+    "msg": "3 entries of one menu go to the same place (#projetos): \"Vera Streaming de curtas em Ne\", \"Selo Libertária Site e loja de\", \"Contra Cena Som e microfones n\"",
+    "fix": "give each menu entry its own target (its section, its tab, its page), or show fewer entries",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-count",
+    "where": "footer#footer > div.wrap > div.closing__cta.close--type > a.btn.btn--primary",
+    "msg": "the main action \"Enviar mensagem\" is on 5 buttons and links: the nav, the hero and the closing call carry it; elsewhere a section has its own action",
+    "fix": "the main action in the nav, the hero and the closing call; give the other sections their own action",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "effect-kind",
+    "where": "(the page)",
+    "msg": "a service page (--type) loads effect libraries: esm.sh/three@0.170.0, esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js, esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js; check each is wanted",
+    "fix": "drop the effect library unless the page needs it for something that is not an effect",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Pular para o conteúdo\"",
+    "msg": "the first Tab stop is \"Pular para o conteúdo\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "action-repeat",
-    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"enviar mensagem\"",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"enviar mensagem\"",
     "msg": "\"enviar mensagem\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
     "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
     "widths": [
@@ -123,41 +298,19 @@
     "from": "consistency"
    },
    {
-    "check": "nav",
-    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
-    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
-    "fix": "start the nav's first item and end its last on the content's two edges",
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Estrutura do site e conteúdo Organizamos\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Código da plataforma e painel De\", \"Publicação do projeto e métricas\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
     "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "tap-size",
-    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"oço\"",
-    "msg": "a 20x44px tap target: under the 44px a phone needs",
-    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
-    "widths": [
-     390,
-     320
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "tap-size",
-    "where": "div.closing__links > div.grid > div.span-6.stack-4 > a.nav__logo \"oço\"",
-    "msg": "a 20x44px tap target: under the 44px a phone needs",
-    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
-    "widths": [
-     390,
-     320
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "no-visual",
-    "where": "section#contato \"Contato para sites e plataformas.\"",
-    "msg": "pictures, effects and mocks cover 20% of this section; a feature section needs a visual (about 25% or more)",
+    "where": "section#servicos \"Serviços para sites e plataformas. Escop\"",
+    "msg": "pictures, effects and mocks cover 24% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
@@ -165,20 +318,50 @@
     "from": "consistency"
    },
    {
-    "check": "visual-empty",
-    "where": "canvas#spline-bg \"canvas\"",
-    "msg": "the canvas is nearly empty at 390px: 5 colours in its 390x354px, 42.4% one colour (a thin line drawing or a logo can be this plain: look at it)",
-    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "check": "no-visual",
+    "where": "section#encomendar \"Contato para novos projetos\"",
+    "msg": "pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "empty-area",
-    "where": "footer#footer \"Envie uma mensagem. Respondo em um dia.\"",
-    "msg": "35% of the section is empty: 192px of empty rows between its content, 8% beside content that covers under half the container, in its 700px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--photo / section#projetos",
+    "msg": "uneven space at the edge of a band: 90px outside its edge, 26px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) > figure.mo-pc__visual > img \"vera.jpg\"",
+    "msg": "the photograph vera.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > img \"selo-libertaria.jpg\"",
+    "msg": "the photograph selo-libertaria.jpg is shown 2 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text > div.hero__text > div.btn-row > a.btn.btn--secondary \"Ver projetos\"",
+    "msg": "the button \"Ver projetos\" (#e7dfcf) stands only 1.15:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
     "widths": [
      390
     ],
@@ -187,30 +370,98 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 105,
-   "layout": 10
+   "consistency": 246,
+   "layout": 9
   }
  },
- "open": [],
+ "open": [
+  {
+   "check": "section-gaps",
+   "where": "section#projetos / section#processo",
+   "msg": "235px between these sections, +70% against the median 138px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#projetos / section#processo"
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.grid > a.card.span-4:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"img: Interface da plataforma de curtas V\"",
+   "msg": "vera-640.jpg: 342x195 shown at 340x272, blown up 1.39x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.grid > a.card.span-4:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"img: Interface da plataforma de curtas V\""
+   ]
+  }
+ ],
  "waived": [
   {
-   "check": "moment-none",
-   "where": "(the page)",
-   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
-   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--photo / section#projetos",
+   "msg": "110px between these sections, -71% against the median 384px",
+   "fix": "use one gap between sections (all within 25% of each other)",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "moment-none"
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--photo / section#projetos"
+   ],
+   "reason": "Full-bleed hero background extends to y=900 while next section uses standard system --padt 120px"
+  },
+  {
+   "check": "effects-fit",
+   "where": "(the page)",
+   "msg": "a service page asks for 1 WebGL context (section.hero): shader effects are for tech, software, AI and gaming pages",
+   "fix": "take the WebGL effects off this page: lead with its photographs, flat colour and type (effects are for tech, software, AI and gaming pages)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effects-fit"
    ],
    "wheres": [
     "(the page)"
    ],
-   "reason": "The client asked for a minimal portfolio with only two projects and a contact section; no scroll moment is needed."
+   "reason": "User brief explicitly requested the attached 3D oco.gltf model as the main hero visual"
+  },
+  {
+   "check": "gl-fallback",
+   "where": "main#top > section.hero.hero--photo \"Sites e plataformas sob medida\"",
+   "msg": "with its shader rejected (as a strict GPU rejects a reserved word) the WebGL picture shows only the ground its stylesheet gives it (the same pixels with the canvas taken away): it needs a still fallback picture, not a bare gradient",
+   "fix": "give the WebGL piece a still fallback (a picture or a CSS ground) that shows when its shader fails to compile or link",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "gl-fallback"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--photo \"Sites e plataformas sob medida\""
+   ],
+   "reason": "Hero section provides CSS background-image fallback of the rendered 3D model when WebGL fails"
   }
  ],
- "warnCount": 13,
- "at": "2026-12-20T19:58:34.005Z"
+ "warnCount": 23,
+ "at": "2026-12-20T21:25:14.935Z",
+ "openTold": true
 }

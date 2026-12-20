@@ -1,3 +1,17 @@
 [
-  { "check": "moment-none", "target": "(the page)", "reason": "The client asked for a minimal portfolio with only two projects and a contact section; no scroll moment is needed." }
+  {
+    "check": "effects-fit",
+    "target": "(the page)",
+    "reason": "User brief explicitly requested the attached 3D oco.gltf model as the main hero visual"
+  },
+  {
+    "check": "gl-fallback",
+    "target": "section.hero.hero--photo",
+    "reason": "Hero section provides CSS background-image fallback of the rendered 3D model when WebGL fails"
+  },
+  {
+    "check": "section-gaps",
+    "target": "section.hero.hero--photo / section#projetos",
+    "reason": "Full-bleed hero background extends to y=900 while next section uses standard system --padt 120px"
+  }
 ]

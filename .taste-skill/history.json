@@ -2,12 +2,14 @@
   "palettes": [
     "flour-terracotta",
     "flour-terracotta",
-    "cobalt-on-sand"
+    "cobalt-on-sand",
+    "limewash-ochre"
   ],
   "types": [
     "schibsted",
     "schibsted",
-    "newsreader"
+    "newsreader",
+    "literata"
   ],
   "dealt": [
     "schibsted",
@@ -18,7 +20,10 @@
     "instrument-serif",
     "work-sans",
     "bricolage",
-    "source-serif"
+    "source-serif",
+    "literata",
+    "hanken",
+    "work-sans"
   ],
   "moments": [
     {
@@ -45,6 +50,11 @@
       "id": "picture-develops",
       "at": "2026-12-18T17:13:04.923Z",
       "seed": "ffd38794"
+    },
+    {
+      "id": "pinned-chapters",
+      "at": "2026-12-20T20:52:00.537Z",
+      "seed": "cd8b2cba"
     }
   ]
 }
